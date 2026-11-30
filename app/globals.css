@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* 다크모드는 OS 설정이 아니라 <html class="dark">로 켠다. 토글로 바꿀 수 있게 하려는 것이다. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 5. 색 토큰. 값은 PLAN.md "색 토큰" 표와 같다. */
+:root {
+  --canvas: #ffffff;
+  --surface: #f5f5f5;
+  --foreground: #171717;
+  --muted: #737373;
+  --primary: #171717; /* 흑백. 색을 넣을 때는 이 값만 바꾼다 */
+  --on-primary: #ffffff;
+  --border: #e5e5e5;
+  --border-subtle: #f0f0f0;
+}
+
+.dark {
+  --canvas: #1a1b1e;
+  --surface: #25262a;
+  --foreground: #fafafa;
+  --muted: #a3a3a3;
+  --primary: #fafafa;
+  --on-primary: #1a1b1e;
+  --border: #2e2f33;
+  --border-subtle: #212228;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+
+  /* 6. 폰트 */
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, "Cascadia Code", monospace;
+}
+
+@theme {
+  /* 7. 타이포 스케일. text-{이름} 클래스 하나로 크기·굵기·줄높이·자간이 같이 들어간다. */
+  --text-title-article: 64px;
+  --text-title-article--line-height: 1.1;
+  --text-title-article--letter-spacing: -0.03em;
+  --text-title-article--font-weight: 900;
+
+  --text-title-hero: 52px;
+  --text-title-hero--line-height: 1.2;
+  --text-title-hero--font-weight: 700;
+
+  --text-title-card: 30px;
+  --text-title-card--line-height: 1.25;
+  --text-title-card--letter-spacing: -0.025em;
+  --text-title-card--font-weight: 700;
+
+  --text-heading-3: 24px;
+  --text-heading-3--line-height: 1.33;
+  --text-heading-3--letter-spacing: -0.025em;
+  --text-heading-3--font-weight: 700;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: 17px;
+  --text-body--line-height: 1.6;
+
+  --text-body-sm: 16px;
+  --text-body-sm--line-height: 1.6;
+
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-label--font-weight: 500;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 600;
+
+  /* 8. 컨테이너 폭. max-w-site / max-w-prose-wide / max-w-code */
+  --container-site: 1200px;
+  --container-prose-wide: 800px;
+  --container-code: 860px;
+
+  /* 9. 반응형 기준점. md(768px)는 Tailwind 기본값을 쓴다. toc: 글 상세 목차가 보이는 폭 */
+  --breakpoint-toc: 1440px;
+}
+
+/* 헤더의 반투명 배경 */
+@utility glass {
+  background: color-mix(in srgb, var(--canvas) 95%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+}
+
+/* 12. OS에서 "동작 줄이기"를 켠 사용자는 애니메이션과 전환을 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
