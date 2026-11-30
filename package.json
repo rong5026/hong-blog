@@ -10,8 +10,10 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm lint && pnpm typecheck && pnpm format:check",
-    "prepare": "simple-git-hooks"
+    "check": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test",
+    "prepare": "simple-git-hooks",
+    "notion:publish": "node --experimental-strip-types --no-warnings=ExperimentalWarning --env-file-if-exists=.env.local scripts/publish.ts",
+    "test": "node --experimental-strip-types --no-warnings=ExperimentalWarning --test scripts/*.test.ts"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",
@@ -21,6 +23,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@notionhq/client": "^5.32.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
